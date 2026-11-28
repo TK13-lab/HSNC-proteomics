@@ -1,7 +1,6 @@
 # Figure 2
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2A <- function(protein_depth) {
     fig2_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -45,7 +44,6 @@ plot_2A <- function(protein_depth) {
 }
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2B <- function(rna_protein) {
     fig2_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -96,7 +94,6 @@ plot_2B <- function(rna_protein) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2C <- function(annotations, consensus) {
     fig2_heatmap_grob <- function(heatmap, ...) {
         grid::grid.grabExpr(ComplexHeatmap::draw(heatmap, newpage = FALSE, ...), wrap = TRUE)
@@ -142,7 +139,6 @@ plot_2C <- function(annotations, consensus) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2D <- function(stability) {
     fig2_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -177,7 +173,6 @@ plot_2D <- function(stability) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2E <- function(edges) {
     edge_data <- edges
     correlation <- diag(1, length(sprintf("PP%02d", 1:8)))
@@ -217,7 +212,6 @@ plot_2E <- function(edges) {
 }
 
 # Panel F
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_2F <- function(selected_proteins) {
     fig2_heatmap_grob <- function(heatmap, ...) {
         grid::grid.grabExpr(ComplexHeatmap::draw(heatmap, newpage = FALSE, ...), wrap = TRUE)
