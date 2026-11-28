@@ -1,7 +1,6 @@
 # Figure 7
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7A <- function(trajectories, trajectory_summaries) {
     fig7_theme <- function(base_size = 8.8) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -63,7 +62,6 @@ plot_7A <- function(trajectories, trajectory_summaries) {
 }
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7B <- function(response_annotations, response_values) {
     sources <- list(response_annotations = response_annotations, response_values = response_values)
     fig7_response_heatmap_plot <- function(sources, show_legend = TRUE) {
@@ -156,7 +154,6 @@ plot_7B <- function(response_annotations, response_values) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7C <- function(concordance, concordance_summaries) {
     fig7_theme <- function(base_size = 8.8) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -208,7 +205,6 @@ plot_7C <- function(concordance, concordance_summaries) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7D <- function(response_models) {
     fig7_theme <- function(base_size = 8.8) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -261,7 +257,6 @@ plot_7D <- function(response_models) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7E <- function(transcriptome_effects) {
     sources <- list(transcriptome_effects = transcriptome_effects)
     fig7_theme <- function(base_size = 8.8) {
@@ -320,7 +315,6 @@ plot_7E <- function(transcriptome_effects) {
 }
 
 # Panel F
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_7F <- function(transcriptome_effects) {
     sources <- list(transcriptome_effects = transcriptome_effects)
     fig7_theme <- function(base_size = 8.8) {
