@@ -1,7 +1,6 @@
 # Figure 6
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_6A <- function(inventory, representative_image_path, representative_spots) {
     fig6_spatial_attach_panel_contract <- function(panel, subtitle = "", ...) {
         attributes <- list(...)
@@ -70,7 +69,6 @@ plot_6A <- function(inventory, representative_image_path, representative_spots) 
 }
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_6B <- function(trajectory_summary) {
     fig6_spatial_attach_panel_contract <- function(panel, subtitle = "", ...) {
         attributes <- list(...)
@@ -112,7 +110,6 @@ plot_6B <- function(trajectory_summary) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_6C <- function(association_summary, patient_associations) {
     fig6_spatial_attach_panel_contract <- function(panel, subtitle = "", ...) {
         attributes <- list(...)
@@ -164,7 +161,6 @@ plot_6C <- function(association_summary, patient_associations) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_6D <- function(patient_states, state_summary) {
     fig6_spatial_attach_panel_contract <- function(panel, subtitle = "", ...) {
         attributes <- list(...)
@@ -220,7 +216,6 @@ plot_6D <- function(patient_states, state_summary) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_6E <- function(candidate_summary) {
     fig6_spatial_attach_panel_contract <- function(panel, subtitle = "", ...) {
         attributes <- list(...)
