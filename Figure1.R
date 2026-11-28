@@ -3,7 +3,6 @@
 # Panel A is a PowerPoint schematic.
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_1B <- function(scrna) {
     fig1_font_family <- function() "Arial"
     fig1_plain_gp <- function(size = 9.5, color = "#26343D") {
@@ -64,9 +63,7 @@ plot_1B <- function(scrna) {
 }
 
 # Panel C
-# Supply the corresponding complete revision tables: external_cox.tsv (adj),
-# external_fixed_effect.tsv (pooled), external_support.tsv (support),
-# fig1_reviewer_survival.tsv (screen), as required by the function signature.
+
 plot_1C <- function(adj, screen) {
     adj <- subset(adj, model_type == "covariate_adjusted")
     screen <- subset(screen, cohort == "TCGA-HNSC")
@@ -110,9 +107,7 @@ plot_1C <- function(adj, screen) {
 }
 
 # Panel D
-# Supply the corresponding complete revision tables: external_cox.tsv (adj),
-# external_fixed_effect.tsv (pooled), external_support.tsv (support),
-# fig1_reviewer_survival.tsv (screen), as required by the function signature.
+
 plot_1D <- function(adj, pooled, support) {
     adj <- subset(adj, model_type == "covariate_adjusted")
     pooled <- subset(pooled, scope == "three_endpoint_exploratory")
@@ -177,7 +172,6 @@ plot_1D <- function(adj, pooled, support) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_1E <- function(matched, samples) {
     sources <- list(matched = matched, samples = samples)
     fig1_font_family <- function() "Arial"
@@ -278,7 +272,6 @@ plot_1E <- function(matched, samples) {
 }
 
 # Panel F
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_1F <- function(paired) {
     fig1_font_family <- function() "Arial"
     data <- paired
