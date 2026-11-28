@@ -1,7 +1,6 @@
 # Figure 4
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4A <- function(embedding) {
     fig4_frame_umap <- function(plot, header, header_size = 7.2) {
         cowplot::ggdraw() + cowplot::draw_plot(plot, x = 0.015, y = 0.18, width = 0.97, height = 0.7) +
@@ -67,7 +66,6 @@ plot_4A <- function(embedding) {
 }
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4B <- function(embedding) {
     sources <- list(embedding = embedding)
     fig4_frame_umap <- function(plot, header, header_size = 7.2) {
@@ -132,7 +130,6 @@ plot_4B <- function(embedding) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4C <- function(embedding) {
     sources <- list(embedding = embedding)
     fig4_frame_umap <- function(plot, header, header_size = 7.2) {
@@ -197,7 +194,6 @@ plot_4C <- function(embedding) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4D <- function(embedding) {
     sources <- list(embedding = embedding)
     fig4_frame_umap <- function(plot, header, header_size = 7.2) {
@@ -262,7 +258,6 @@ plot_4D <- function(embedding) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4E <- function(top_decile) {
     fig4_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -312,7 +307,6 @@ plot_4E <- function(top_decile) {
 }
 
 # Panel F
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4F <- function(patient_specificity, patient_summary) {
     fig4_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -356,7 +350,6 @@ plot_4F <- function(patient_specificity, patient_summary) {
 }
 
 # Panel G
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_4G <- function(anchor_expression, anchors) {
     fig4_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -422,9 +415,7 @@ plot_4G <- function(anchor_expression, anchors) {
 }
 
 # Panel H
-# Supply the corresponding complete revision tables: external_cox.tsv (adj),
-# external_fixed_effect.tsv (pooled), external_support.tsv (support),
-# fig1_reviewer_survival.tsv (screen), as required by the function signature.
+
 plot_4H <- function(adj, pooled) {
     adj <- subset(adj, model_type == "covariate_adjusted")
     pooled <- subset(pooled, scope == "three_endpoint_exploratory")
