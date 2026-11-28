@@ -1,7 +1,6 @@
 # Figure 3
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3A <- function(enrichment) {
     fig3_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -73,7 +72,6 @@ plot_3A <- function(enrichment) {
 }
 
 # Panel B
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3B <- function(transfer_edges) {
     fig3_plain_gp <- function(size = 9, color = "#26343D") {
         grid::gpar(fontfamily = "Arial", fontsize = size, fontface = "plain", col = color)
@@ -181,7 +179,6 @@ plot_3B <- function(transfer_edges) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3C <- function(gene_bootstrap, gene_concordance) {
     fig3_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -227,7 +224,6 @@ plot_3C <- function(gene_bootstrap, gene_concordance) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3D <- function(matched_scores, recoverability) {
     fig3_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -272,7 +268,6 @@ plot_3D <- function(matched_scores, recoverability) {
 }
 
 # Panel E
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3E <- function(gene_concordance) {
     fig3_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -338,7 +333,6 @@ plot_3E <- function(gene_concordance) {
 }
 
 # Panel F
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_3F <- function(tissue_recoverability) {
     fig3_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
