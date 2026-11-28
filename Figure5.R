@@ -1,7 +1,6 @@
 # Figure 5
 
 # Panel A
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_5A <- function(context) {
     sources <- list(context = context)
     fig5_main_theme <- function(base_size = 9) {
@@ -57,9 +56,7 @@ plot_5A <- function(context) {
 }
 
 # Panel B
-# Supply the corresponding complete revision tables: external_cox.tsv (adj),
-# external_fixed_effect.tsv (pooled), external_support.tsv (support),
-# fig1_reviewer_survival.tsv (screen), as required by the function signature.
+
 plot_5B <- function(adj, pooled) {
     adj <- subset(adj, model_type == "covariate_adjusted")
     pooled <- subset(pooled, scope == "three_endpoint_exploratory")
@@ -115,7 +112,6 @@ plot_5B <- function(adj, pooled) {
 }
 
 # Panel C
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_5C <- function(marker_expression, markers) {
     sources <- list(marker_expression = marker_expression, markers = markers)
     fig5_main_theme <- function(base_size = 9) {
@@ -188,7 +184,6 @@ plot_5C <- function(marker_expression, markers) {
 }
 
 # Panel D
-# Pass the prepared figure-source inputs shown in the function signature.
 plot_5D <- function(markers) {
     fig5_main_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
@@ -226,7 +221,6 @@ plot_5D <- function(markers) {
 }
 
 # Panel E
-# Input is the prepared panel data. Named list components are accessed below.
 plot_5E <- function(candidates, compact = TRUE) {
     fig5_main_theme <- function(base_size = 9) {
         ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
