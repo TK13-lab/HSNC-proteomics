@@ -113,118 +113,103 @@ plot_5B <- function(adj, pooled) {
 
 # Panel C
 plot_5C <- function(marker_expression, markers) {
-    stopifnot(is.logical(markers$priority_display), !anyNA(markers$priority_display))
-    gene_labels <- stats::setNames(ifelse(markers$priority_display,
-        paste0(markers$gene_symbol, "*"), markers$gene_symbol), markers$gene_symbol)
-    sources <- list(marker_expression = marker_expression, markers = markers)
-    fig5_main_theme <- function(base_size = 9) {
-        ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), axis.text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), axis.title = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), strip.text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), plot.title = ggplot2::element_blank(), plot.subtitle = ggplot2::element_blank())
-    }
-    fig5_main_celltype_labels <- function() {
-        c(cancer_cell = "Cancer cell", macrophage = "Macrophage", dendritic = "Dendritic", endothelial = "Endothelial",
-            fibroblast = "Fibroblast", t_cell = "T cell", b_cell = "B cell", mast = "Mast", unclassified = "Unclassified")
-    }
-    fig5_main_make_seurat_object <- function(sources) {
-        markers <- sources$markers
-        genes <- markers$gene_symbol[order(match(markers$program, c("PP04", "PP08")), markers$marker_order)]
-        input <- sources$marker_expression
-        expression <- t(as.matrix(input[, genes, drop = FALSE]))
-        storage.mode(expression) <- "double"
-        rownames(expression) <- genes
-        colnames(expression) <- input$cell_id
-        counts <- Matrix::Matrix((expression > 0) * 1, sparse = TRUE)
-        object <- suppressWarnings(Seurat::CreateSeuratObject(counts = counts, project = "Fig5MainMarkers",
-            min.cells = 0, min.features = 0))
-        object <- Seurat::SetAssayData(object, assay = "RNA", layer = "data", new.data = Matrix::Matrix(expression *
-            log(2), sparse = TRUE))
-        labels <- fig5_main_celltype_labels()
-        display <- unname(labels[input$author_cell_compartment])
-        display[is.na(display)] <- input$author_cell_compartment[is.na(display)]
-        object$celltype_display <- factor(display, levels = unname(labels))
-        keep <- colnames(object)[!is.na(object$celltype_display)]
-        object[, keep]
-    }
-    make_panel_c <- function(sources) {
-        markers <- sources$markers
-        markers <- markers[order(match(markers$program, c("PP04", "PP08")), markers$marker_order), ]
-        object <- fig5_main_make_seurat_object(sources)
-        feature_list <- split(markers$gene_symbol, factor(markers$program, levels = c("PP04", "PP08")))
-        names(feature_list) <- c("PP04  Macrophage-enriched candidates", "PP08  Fibroblast-enriched candidates")
-        plot <- suppressWarnings(Seurat::DotPlot(object, features = feature_list, group.by = "celltype_display",
-            cols = c("#DDE9EE", "#B2182B"), col.min = -2.5, col.max = 2.5, dot.min = 0, dot.scale = 6,
-            scale = TRUE)) + ggplot2::scale_x_discrete(labels = gene_labels) + ggplot2::labs(x = NULL, y = NULL, colour = "Scaled average\nexpression",
-            size = "% detected") + ggplot2::guides(colour = ggplot2::guide_colourbar(direction = "horizontal",
-            title.position = "top", title.hjust = 0.5, barwidth = grid::unit(28, "mm"), barheight = grid::unit(2,
-                "mm")), size = ggplot2::guide_legend(direction = "horizontal", title.position = "top",
-            title.hjust = 0.5, nrow = 1, override.aes = list(colour = "#8E1D2C"))) + fig5_main_theme(8) +
-            ggplot2::theme(axis.text.x = ggplot2::element_text(size = 7.6, angle = 42, hjust = 1, vjust = 1),
-                axis.text.y = ggplot2::element_text(size = 8.2), axis.ticks = ggplot2::element_blank(),
-                axis.line = ggplot2::element_blank(), strip.background = ggplot2::element_rect(fill = "#EEF2F3",
-                  colour = "#BAC5C9", linewidth = 0.35), strip.text = ggplot2::element_text(size = 8.4,
-                  margin = ggplot2::margin(0.7, 0, 0.7, 0, unit = "mm")), legend.position = "bottom",
-                legend.direction = "horizontal", legend.box = "horizontal", legend.box.just = "center",
-                legend.title = ggplot2::element_text(size = 7.6), legend.text = ggplot2::element_text(size = 7.2),
-                legend.key.height = grid::unit(2.8, "mm"), legend.spacing.x = grid::unit(1.5, "mm"),
-                panel.grid = ggplot2::element_blank(), panel.background = ggplot2::element_blank(), plot.margin = ggplot2::margin(0.4,
-                  1, 0.4, 0.6, unit = "mm"))
-        attr(plot, "renderer") <- "Seurat::DotPlot target-localized HPA-supported markers"
-        attr(plot, "programs") <- c("PP04", "PP08")
-        attr(plot, "markers_per_program") <- lengths(feature_list)
-        attr(plot, "cells") <- nrow(sources$marker_expression)
-        attr(plot, "strip_labels") <- names(feature_list)
-        plot
-    }
-    plot <- make_panel_c(sources) + ggplot2::theme(panel.border = ggplot2::element_rect(fill = NA, colour = "#26343D",
-        linewidth = 0.45), panel.grid.major = ggplot2::element_blank(), panel.grid.minor = ggplot2::element_blank(),
-        panel.background = ggplot2::element_blank(), axis.line = ggplot2::element_blank())
-    attr(plot, "panel_border") <- TRUE
-    attr(plot, "panel_grid") <- FALSE
-    plot
+    programs <- c("PP04", "PP08")
+    program <- factor(markers$program, levels = programs)
+    stopifnot(is.logical(markers$priority_display), !anyNA(markers$priority_display),
+        identical(as.integer(table(program)), c(30L, 30L)), nrow(markers) == 60L,
+        !anyDuplicated(markers[c("program", "protein_loading_rank")]),
+        all(markers$protein_loading_rank %in% seq_len(30L)))
+
+    index <- order(program, markers$protein_loading_rank)
+    genes <- markers$gene_symbol[index]
+    features <- split(genes, program[index])
+    names(features) <- paste(programs, "· Protein loading ranks 1–30")
+    gene_labels <- stats::setNames(ifelse(markers$priority_display[index], paste0(genes, "*"), genes), genes)
+
+    expression <- t(as.matrix(marker_expression[, genes, drop = FALSE]))
+    storage.mode(expression) <- "double"
+    colnames(expression) <- marker_expression$cell_id
+    counts <- Matrix::Matrix((expression > 0) * 1, sparse = TRUE)
+    object <- suppressWarnings(Seurat::CreateSeuratObject(
+        counts = counts, project = "Fig5MainMarkers", min.cells = 0, min.features = 0))
+    # The source matrix is log2-transformed. DotPlot expects natural-log values.
+    object <- Seurat::SetAssayData(object, assay = "RNA", layer = "data",
+        new.data = Matrix::Matrix(expression * log(2), sparse = TRUE))
+
+    cell_types <- c(cancer_cell = "Cancer cell", macrophage = "Macrophage", dendritic = "Dendritic",
+        endothelial = "Endothelial", fibroblast = "Fibroblast", t_cell = "T cell", b_cell = "B cell",
+        mast = "Mast", unclassified = "Unclassified")
+    groups <- marker_expression$author_cell_compartment
+    display <- unname(cell_types[groups])
+    display[is.na(display)] <- groups[is.na(display)]
+    object$celltype_display <- factor(display, levels = unname(cell_types))
+    object <- object[, !is.na(object$celltype_display)]
+
+    suppressWarnings(Seurat::DotPlot(object, features = features, group.by = "celltype_display",
+        cols = c("#DDE9EE", "#B2182B"), col.min = -2.5, col.max = 2.5,
+        dot.min = 0, dot.scale = 3.3, scale = TRUE)) +
+        ggplot2::scale_x_discrete(labels = gene_labels) +
+        ggplot2::labs(x = NULL, y = NULL, colour = "Scaled average\nexpression", size = "% detected") +
+        ggplot2::guides(
+            colour = ggplot2::guide_colourbar(direction = "horizontal", title.position = "top",
+                title.hjust = 0.5, barwidth = grid::unit(28, "mm"), barheight = grid::unit(2, "mm")),
+            size = ggplot2::guide_legend(direction = "horizontal", title.position = "top",
+                title.hjust = 0.5, nrow = 1, override.aes = list(colour = "#8E1D2C"))) +
+        ggplot2::theme_classic(base_size = 8, base_family = "Arial") +
+        ggplot2::theme(
+            text = ggplot2::element_text(family = "Arial", face = "plain", colour = "#26343D"),
+            axis.text = ggplot2::element_text(family = "Arial", face = "plain", colour = "#26343D"),
+            axis.text.x = ggplot2::element_text(size = 7, angle = 90, hjust = 1, vjust = 0.5),
+            axis.text.y = ggplot2::element_text(size = 8.2), axis.ticks = ggplot2::element_blank(),
+            axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
+            panel.background = ggplot2::element_blank(),
+            panel.border = ggplot2::element_rect(fill = NA, colour = "#26343D", linewidth = 0.45),
+            strip.background = ggplot2::element_rect(fill = "#EEF2F3", colour = "#BAC5C9", linewidth = 0.35),
+            strip.text = ggplot2::element_text(family = "Arial", face = "plain", colour = "#26343D",
+                size = 8.4, margin = ggplot2::margin(0.7, 0, 0.7, 0, unit = "mm")),
+            legend.position = "bottom", legend.direction = "horizontal", legend.box = "horizontal",
+            legend.box.just = "center", legend.margin = ggplot2::margin(0, 0, 0, 0),
+            legend.box.spacing = grid::unit(1, "mm"), legend.title = ggplot2::element_text(size = 7.6),
+            legend.text = ggplot2::element_text(size = 7.2), legend.key.height = grid::unit(2.8, "mm"),
+            legend.spacing.x = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(0.4, 1, 0.4, 0.6, unit = "mm"))
 }
 
 # Panel D
 plot_5D <- function(markers) {
-    fig5_main_theme <- function(base_size = 9) {
-        ggplot2::theme_classic(base_size = base_size, base_family = "Arial") + ggplot2::theme(text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), axis.text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), axis.title = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), strip.text = ggplot2::element_text(family = "Arial",
-            face = "plain", colour = "#26343D"), plot.title = ggplot2::element_blank(), plot.subtitle = ggplot2::element_blank())
-    }
-    stopifnot(is.logical(markers$priority_display), !anyNA(markers$priority_display))
-    data <- markers
-    data$gene_label <- ifelse(data$priority_display, paste0(data$gene_symbol, "*"), data$gene_symbol)
-    data$program <- factor(data$program, levels = c("PP04", "PP08"))
-    data$program_label <- factor(paste0(data$program, "  ", c(PP04 = "Macrophage", PP08 = "Fibroblast")[data$program]),
-        levels = c("PP04  Macrophage", "PP08  Fibroblast"))
-    data$target_detected <- 100 * data$target_pct
-    plot <- ggplot2::ggplot(data, ggplot2::aes(x = protein_loading_rank, y = target_delta, label = gene_label,
-        size = target_detected, fill = program)) + ggplot2::geom_point(shape = 21, colour = "white",
-        stroke = 0.55, alpha = 0.95) + ggrepel::geom_text_repel(family = "Arial", fontface = "plain",
-        size = 2.15, colour = "#26343D", box.padding = 0.26, point.padding = 0.18, min.segment.length = 0,
-        segment.size = 0.25, segment.color = "#AAB6BB", max.overlaps = Inf, seed = 1805, force = 1.4,
-        max.time = 4, max.iter = 80000) + ggplot2::facet_wrap(~program_label, ncol = 1, scales = "free_y") + ggplot2::scale_fill_manual(values = c(PP04 = "#16857E",
-        PP08 = "#CC6644"), guide = "none") + ggplot2::scale_size_continuous(name = "% target cells detected",
-        limits = c(0, 100), range = c(2.2, 5.2), breaks = c(25, 50, 75)) + ggplot2::scale_x_reverse(limits = c(31,
-        0), breaks = c(30, 20, 10, 1), expand = c(0, 0)) +
-        ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.13, 0.13))) +
+    stopifnot(is.logical(markers$priority_display), !anyNA(markers$priority_display),
+        identical(as.integer(table(factor(markers$program, levels = c("PP04", "PP08")))), c(30L, 30L)),
+        nrow(markers) == 60L, !anyDuplicated(markers[c("program", "protein_loading_rank")]),
+        all(markers$protein_loading_rank %in% seq_len(30L)))
+    d <- markers[order(markers$program, markers$protein_loading_rank), ]
+    d$gene <- factor(d$gene_symbol, levels = d$gene_symbol)
+    d$program_label <- factor(d$program, levels = c("PP04", "PP08"), labels = c("PP04 · Macrophage", "PP08 · Fibroblast"))
+    d$detected <- 100 * d$display_target_pct
+    axis_labels <- setNames(paste0(d$gene_symbol, ifelse(d$priority_display, "*", "")), d$gene_symbol)
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = gene, y = display_target_delta, size = detected, fill = program)) +
+        ggplot2::geom_hline(yintercept = 0, linewidth = 0.26, colour = "#8B999D") +
+        ggplot2::geom_point(shape = 21, stroke = 0.35, colour = "white", alpha = 0.96) +
+        ggplot2::facet_wrap(~program_label, ncol = 1, scales = "free", axes = "all_x") +
+        ggplot2::scale_x_discrete(labels = axis_labels, expand = ggplot2::expansion(add = 0.65)) +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.16, 0.17)), n.breaks = 3) +
+        ggplot2::scale_fill_manual(values = c(PP04 = "#16857E", PP08 = "#CC6644"), guide = "none") +
+        ggplot2::scale_size_continuous(name = "% target cells detected", limits = c(0, 100), breaks = c(25, 50, 75), range = c(1.5, 3.1)) +
         ggplot2::guides(size = ggplot2::guide_legend(override.aes = list(shape = 21, fill = "#73868D", colour = "white"))) +
-        ggplot2::labs(x = "NMF loading rank (1 = highest)",
-        y = "Target-cell Δ expression") + fig5_main_theme(7.8) + ggplot2::theme(axis.text = ggplot2::element_text(size = 7.4),
-        axis.title = ggplot2::element_text(size = 7.7), strip.background = ggplot2::element_rect(fill = "#EEF2F3",
-            colour = "#BAC5C9", linewidth = 0.35), strip.text = ggplot2::element_text(size = 7.8, margin = ggplot2::margin(0.5,
-            0, 0.5, 0, unit = "mm")), legend.position = "bottom", legend.direction = "horizontal", legend.title = ggplot2::element_text(size = 7),
-        legend.text = ggplot2::element_text(size = 6.8), legend.key.height = grid::unit(2.5, "mm"), panel.spacing.y = grid::unit(1.6,
-            "mm"), plot.margin = ggplot2::margin(0.4, 0.8, 0.3, 0.6, unit = "mm"))
-    attr(plot, "renderer") <- "ggrepel protein-loading versus target-localization prioritization map"
+        ggplot2::labs(x = "Genes in NMF loading rank order (1–30)", y = "Target-cell Δ expression") +
+        ggplot2::theme_classic(base_size = 7.5, base_family = "Arial") +
+        ggplot2::theme(text = ggplot2::element_text(colour = "#26343D"),
+            axis.text = ggplot2::element_text(colour = "#26343D"), axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6.9),
+            axis.text.y = ggplot2::element_text(size = 7), axis.title = ggplot2::element_text(size = 7.5),
+            axis.ticks.x = ggplot2::element_blank(), strip.background = ggplot2::element_rect(fill = "#EEF2F3", colour = "#BAC5C9", linewidth = 0.3),
+            strip.text = ggplot2::element_text(size = 7.8, margin = ggplot2::margin(0.4, 0, 0.4, 0, unit = "mm")),
+            legend.position = "bottom", legend.direction = "horizontal", legend.margin = ggplot2::margin(0, 0, 0, 0),
+            legend.title = ggplot2::element_text(size = 7), legend.text = ggplot2::element_text(size = 6.8),
+            legend.key.height = grid::unit(3, "mm"), legend.box.spacing = grid::unit(1, "mm"),
+            panel.spacing.y = grid::unit(1, "mm"), plot.margin = ggplot2::margin(0.4, 0.8, 0.5, 0.6, unit = "mm"))
+    attr(plot, "renderer") <- "Protein loading ranks and target-cell expression contrasts"
     attr(plot, "programs") <- c("PP04", "PP08")
-    attr(plot, "genes") <- data$gene_symbol
+    attr(plot, "genes") <- d$gene_symbol
     attr(plot, "outcome_independent") <- TRUE
-    attr(plot, "x_encoding") <- "actual NMF loading rank; 1 highest"
+    attr(plot, "x_encoding") <- "Genes ordered from highest to lowest NMF loading"
     plot
 }
 
